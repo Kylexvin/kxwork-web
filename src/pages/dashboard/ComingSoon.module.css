@@ -1,0 +1,60 @@
+/* ComingSoon.module.css */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--kx-space-9) var(--kx-space-5);
+  min-height: 60vh;
+  gap: var(--kx-space-3);
+}
+
+.iconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--kx-surface-2);
+  border: 1px solid var(--kx-border-soft);
+  color: var(--kx-text-muted);
+  margin-bottom: var(--kx-space-2);
+}
+
+.title {
+  font-size: var(--kx-fs-xl);
+  font-weight: 600;
+  color: var(--kx-text);
+  margin: 0;
+}
+
+.message {
+  font-size: var(--kx-fs-sm);
+  color: var(--kx-text-muted);
+  max-width: 420px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kx-space-2);
+  margin-top: var(--kx-space-3);
+  padding: var(--kx-space-2) var(--kx-space-3);
+  border-radius: var(--kx-radius-md);
+  font-size: var(--kx-fs-sm);
+  font-weight: 500;
+  color: var(--kx-text-muted);
+  text-decoration: none;
+  transition: background-color var(--kx-dur-fast) var(--kx-ease),
+              color var(--kx-dur-fast) var(--kx-ease);
+}
+
+.back:hover {
+  background: var(--kx-surface-hover);
+  color: var(--kx-text);
+}

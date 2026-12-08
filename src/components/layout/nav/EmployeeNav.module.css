@@ -1,0 +1,15 @@
+/* EmployeeNav.module.css */
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  padding: var(--kx-space-2) var(--kx-space-2);
+}
+
+.empty {
+  padding: var(--kx-space-4) var(--kx-space-3);
+  font-size: var(--kx-fs-sm);
+  line-height: 1.5;
+  color: var(--kx-text-dim);
+  text-align: center;
+}

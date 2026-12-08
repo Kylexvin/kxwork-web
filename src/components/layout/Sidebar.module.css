@@ -1,0 +1,320 @@
+.sidebar {
+  position: sticky;
+  top: var(--kx-space-4);
+  height: calc(100vh - var(--kx-space-4) * 2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--kx-radius-xl);
+  background: var(--kx-bg-800);
+  border: 1px solid var(--kx-border-soft);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    var(--kx-shadow-md);
+}
+
+@media (min-width: 901px) {
+  .sidebar {
+    animation: slideIn var(--kx-dur-slow) var(--kx-ease) both;
+  }
+}
+
+/* ---------- Head ---------- */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kx-space-3);
+  padding: 20px 16px 12px 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--kx-space-3);
+  min-width: 0;
+}
+
+.logo {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: var(--kx-radius-md);
+}
+
+.brandName {
+  font-size: var(--kx-fs-xl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: var(--kx-text);
+}
+
+.toggle,
+.close {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--kx-radius-md);
+  border: 1px solid var(--kx-border-soft);
+  background: var(--kx-surface-1);
+  color: var(--kx-text-muted);
+  cursor: pointer;
+  transition:
+    background var(--kx-dur-fast) var(--kx-ease),
+    color var(--kx-dur-fast) var(--kx-ease),
+    border-color var(--kx-dur-fast) var(--kx-ease);
+}
+
+.toggle:hover,
+.close:hover {
+  background: var(--kx-surface-hover);
+  color: var(--kx-text);
+  border-color: var(--kx-border-strong);
+}
+
+.close {
+  display: none;
+}
+
+.toggle:focus-visible,
+.close:focus-visible,
+.org:focus-visible,
+.error button:focus-visible {
+  outline: 2px solid var(--kx-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Scroll area ---------- */
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 8px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--kx-border-strong) transparent;
+}
+
+/* ---------- Footer (org) ---------- */
+.footer {
+  padding: 12px;
+  border-top: 1px solid var(--kx-border-soft);
+}
+
+.org {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--kx-space-3);
+  padding: 10px;
+  border-radius: var(--kx-radius-lg);
+  border: 1px solid var(--kx-border-soft);
+  background: var(--kx-surface-1);
+  color: var(--kx-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--kx-dur-fast) var(--kx-ease),
+    border-color var(--kx-dur-fast) var(--kx-ease);
+}
+
+.org:hover {
+  background: var(--kx-surface-hover);
+  border-color: var(--kx-border-strong);
+}
+
+.orgAvatar,
+.orgLogo {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--kx-radius-md);
+}
+
+.orgAvatar {
+  display: grid;
+  place-items: center;
+  background: var(--kx-blue);
+  color: #fff;
+  font-weight: 700;
+}
+
+.orgLogo {
+  object-fit: cover;
+}
+
+.orgText {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+
+.orgName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--kx-fs-base);
+  font-weight: 600;
+}
+
+.orgHint {
+  color: var(--kx-text-dim);
+  font-size: var(--kx-fs-xs);
+}
+
+.orgIcon {
+  flex-shrink: 0;
+  color: var(--kx-text-dim);
+  transition:
+    transform var(--kx-dur-base) var(--kx-ease),
+    color var(--kx-dur-fast) var(--kx-ease);
+}
+
+.org:hover .orgIcon {
+  color: var(--kx-accent);
+  transform: rotate(180deg);
+}
+
+/* ---------- Skeleton + error ---------- */
+.skeleton {
+  display: grid;
+  gap: var(--kx-space-2);
+}
+
+.skeletonRow {
+  position: relative;
+  overflow: hidden;
+  height: 44px;
+  border-radius: var(--kx-radius-lg);
+  background: var(--kx-surface-2);
+  animation: fadeIn var(--kx-dur-base) var(--kx-ease) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+.skeletonRow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.07),
+    transparent
+  );
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.error {
+  display: grid;
+  gap: var(--kx-space-3);
+  padding: var(--kx-space-4);
+  border-radius: var(--kx-radius-lg);
+  border: 1px dashed var(--kx-border-strong);
+  text-align: center;
+  color: var(--kx-text-muted);
+  font-size: var(--kx-fs-sm);
+}
+
+.error p {
+  margin: 0;
+}
+
+.error button {
+  justify-self: center;
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--kx-radius-pill);
+  background: var(--kx-accent);
+  color: #fff;
+  font: inherit;
+  font-size: var(--kx-fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- Collapsed (desktop only) ---------- */
+@media (min-width: 901px) {
+  .sidebar.collapsed .head {
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px 0 8px;
+    gap: var(--kx-space-3);
+  }
+
+  .sidebar.collapsed .brand {
+    justify-content: center;
+  }
+
+  .sidebar.collapsed .brandName {
+    display: none;
+  }
+
+  .sidebar.collapsed .org {
+    justify-content: center;
+    padding: 8px;
+  }
+
+  .sidebar.collapsed .orgText,
+  .sidebar.collapsed .orgIcon {
+    display: none;
+  }
+}
+
+/* ---------- Mobile drawer ---------- */
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 60;
+    width: min(300px, 86vw);
+    height: 100%;
+    border-radius: 0 var(--kx-radius-xl) var(--kx-radius-xl) 0;
+    transform: translateX(-105%);
+    transition: transform var(--kx-dur-slow) var(--kx-ease);
+  }
+
+  .open {
+    transform: translateX(0);
+    box-shadow: var(--kx-shadow-lg);
+  }
+
+  .toggle {
+    display: none;
+  }
+
+  .close {
+    display: grid;
+  }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shimmer {
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .skeletonRow,
+  .skeletonRow::after {
+    animation: none;
+    transition: none;
+  }
+}

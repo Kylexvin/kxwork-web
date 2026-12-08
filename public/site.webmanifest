@@ -1,0 +1,10 @@
+{
+  "name": "KxWork",
+  "short_name": "KxWork",
+  "description": "Workforce management by KXBYTE",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060B1F",
+  "theme_color": "#0e0f13",
+  "icons": []
+}

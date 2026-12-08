@@ -1,0 +1,83 @@
+/* NavItem.module.css — color always uses tokens, so it inherits the
+   active theme automatically. Icons get their color via currentColor. */
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--kx-space-3);
+  padding: var(--kx-space-2) var(--kx-space-3);
+  border-radius: var(--kx-radius-md);
+  color: var(--kx-text-muted);
+  font-size: var(--kx-fs-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--kx-dur-fast) var(--kx-ease),
+              color var(--kx-dur-fast) var(--kx-ease);
+}
+
+.item:hover {
+  background: var(--kx-surface-hover);
+  color: var(--kx-text);
+}
+
+.item.active {
+  background: var(--kx-surface-3);
+  color: var(--kx-text);
+}
+
+.item.active .icon {
+  color: var(--kx-accent);
+}
+
+.item.soon {
+  color: var(--kx-text-dim);
+}
+
+.item.soon:hover {
+  color: var(--kx-text-muted);
+}
+
+.item.soon.active {
+  color: var(--kx-text-dim);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  border-radius: var(--kx-radius-pill);
+  background: var(--kx-surface-3);
+  border: 1px solid var(--kx-border-soft);
+  color: var(--kx-text-dim);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.crossView {
+  flex-shrink: 0;
+  display: inline-flex;
+  color: var(--kx-text-dim);
+  opacity: 0.6;
+  margin-left: auto;
+  transition: opacity var(--kx-dur-fast) var(--kx-ease);
+}
+
+.item:hover .crossView {
+  opacity: 0.9;
+}

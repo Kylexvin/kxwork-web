@@ -1,0 +1,139 @@
+.group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--kx-space-3);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--kx-space-4);
+  padding: 14px 16px;
+  border-radius: var(--kx-radius-lg);
+  border: 1px solid var(--kx-border-soft);
+  background: var(--kx-surface-1);
+  transition:
+    border-color var(--kx-dur-fast) var(--kx-ease),
+    background var(--kx-dur-fast) var(--kx-ease);
+}
+
+.rowPrimary {
+  border-color: rgba(217, 91, 45, 0.35);
+  background: rgba(217, 91, 45, 0.07);
+}
+
+.rowDanger:hover {
+  border-color: color-mix(in srgb, var(--kx-danger) 40%, transparent);
+  background: color-mix(in srgb, var(--kx-danger) 5%, transparent);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.rowPrimary .icon {
+  background: rgba(217, 91, 45, 0.18);
+  color: var(--kx-accent-hover);
+}
+
+.rowDanger .icon {
+  background: color-mix(in srgb, var(--kx-danger) 14%, transparent);
+  color: var(--kx-danger);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.label {
+  font-size: var(--kx-fs-md);
+  font-weight: 700;
+}
+
+.hint {
+  color: var(--kx-text-muted);
+  font-size: var(--kx-fs-sm);
+  line-height: 1.4;
+}
+
+.primaryBtn,
+.dangerBtn {
+  flex-shrink: 0;
+  padding: 9px 18px;
+  border-radius: var(--kx-radius-pill);
+  font: inherit;
+  font-size: var(--kx-fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform var(--kx-dur-fast) var(--kx-ease),
+    background var(--kx-dur-fast) var(--kx-ease),
+    color var(--kx-dur-fast) var(--kx-ease),
+    box-shadow var(--kx-dur-base) var(--kx-ease);
+}
+
+.primaryBtn {
+  border: none;
+  background: var(--kx-accent);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(217, 91, 45, 0.3);
+}
+
+.primaryBtn:hover {
+  background: var(--kx-accent-hover);
+  transform: translateY(-1px);
+}
+
+/* Destructive buttons are outlined until hovered, so they never look inviting */
+.dangerBtn {
+  border: 1px solid color-mix(in srgb, var(--kx-danger) 55%, transparent);
+  background: transparent;
+  color: var(--kx-danger);
+}
+
+.dangerBtn:hover {
+  background: var(--kx-danger);
+  color: #fff;
+}
+
+.primaryBtn:focus-visible,
+.dangerBtn:focus-visible {
+  outline: 2px solid var(--kx-accent);
+  outline-offset: 2px;
+}
+
+.noActions {
+  color: var(--kx-text-dim);
+  font-size: var(--kx-fs-sm);
+}
+
+@media (max-width: 560px) {
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .text {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .primaryBtn,
+  .dangerBtn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryBtn:hover {
+    transform: none;
+  }
+}

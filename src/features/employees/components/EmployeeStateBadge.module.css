@@ -1,0 +1,40 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--kx-radius-pill);
+  background: var(--kx-surface-3);
+  color: var(--kx-text-muted);
+  font-size: var(--kx-fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.success {
+  background: color-mix(in srgb, var(--kx-success) 16%, transparent);
+  color: var(--kx-success);
+}
+
+.warning {
+  background: color-mix(in srgb, var(--kx-warning) 16%, transparent);
+  color: var(--kx-warning);
+}
+
+.danger {
+  background: color-mix(in srgb, var(--kx-danger) 16%, transparent);
+  color: var(--kx-danger);
+}
+
+.neutral {
+  background: var(--kx-surface-3);
+  color: var(--kx-text-muted);
+}

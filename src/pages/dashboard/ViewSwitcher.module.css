@@ -1,0 +1,126 @@
+.root {
+  position: relative;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kx-space-2);
+  padding: 8px 14px;
+  border-radius: var(--kx-radius-pill);
+  border: 1px solid var(--kx-border-strong);
+  background: var(--kx-surface-1);
+  color: var(--kx-text);
+  font: inherit;
+  font-size: var(--kx-fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background var(--kx-dur-fast) var(--kx-ease),
+    border-color var(--kx-dur-fast) var(--kx-ease);
+}
+
+.trigger:hover {
+  background: var(--kx-surface-hover);
+  border-color: var(--kx-accent);
+}
+
+.trigger:focus-visible,
+.item:focus-visible {
+  outline: 2px solid var(--kx-accent);
+  outline-offset: 2px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--kx-accent);
+}
+
+.chevron {
+  color: var(--kx-text-dim);
+  transition: transform var(--kx-dur-fast) var(--kx-ease);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  min-width: 250px;
+  padding: var(--kx-space-2);
+  display: grid;
+  gap: 2px;
+  border-radius: var(--kx-radius-lg);
+  border: 1px solid var(--kx-border-strong);
+  background: var(--kx-bg-800);
+  box-shadow: var(--kx-shadow-lg);
+  animation: pop var(--kx-dur-fast) var(--kx-ease) both;
+  transform-origin: top right;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--kx-space-3);
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: var(--kx-radius-md);
+  background: transparent;
+  color: var(--kx-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--kx-dur-fast) var(--kx-ease);
+}
+
+.item:hover {
+  background: var(--kx-surface-hover);
+}
+
+.radio {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--kx-border-strong);
+  transition:
+    border-color var(--kx-dur-fast) var(--kx-ease),
+    background var(--kx-dur-fast) var(--kx-ease);
+}
+
+.active .radio {
+  border-color: var(--kx-accent);
+  background: var(--kx-accent);
+  box-shadow: inset 0 0 0 2px var(--kx-bg-800);
+}
+
+.itemText {
+  display: grid;
+  gap: 1px;
+}
+
+.itemLabel {
+  font-size: var(--kx-fs-base);
+  font-weight: 600;
+}
+
+.itemHint {
+  color: var(--kx-text-dim);
+  font-size: var(--kx-fs-xs);
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu { animation: none; }
+}

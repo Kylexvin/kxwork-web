@@ -1,0 +1,13 @@
+.nav {
+  display: block;
+}
+
+.empty {
+  padding: var(--kx-space-4);
+  border-radius: var(--kx-radius-lg);
+  border: 1px dashed var(--kx-border-strong);
+  color: var(--kx-text-muted);
+  font-size: var(--kx-fs-sm);
+  line-height: 1.5;
+  text-align: center;
+}

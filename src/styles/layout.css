@@ -1,0 +1,35 @@
+/* KxWork layout primitives */
+
+.kx-app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.kx-sidebar {
+  width: var(--kx-sidebar-width);
+  flex-shrink: 0;
+  background: var(--kx-bg-950);
+  border-right: 1px solid var(--kx-border-soft);
+}
+
+.kx-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.kx-topbar {
+  height: var(--kx-topbar-height);
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--kx-border-soft);
+  background: var(--kx-bg-900);
+}
+
+.kx-content {
+  flex: 1;
+  padding: var(--kx-space-6);
+  max-width: var(--kx-content-max);
+  width: 100%;
+  margin: 0 auto;
+}

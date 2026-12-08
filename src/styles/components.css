@@ -1,0 +1,9 @@
+/* KxWork shared component styles — filled in as components are built */
+
+.kx-card {
+  background: var(--kx-surface-1);
+  border: 1px solid var(--kx-border-soft);
+  border-radius: var(--kx-radius-lg);
+  padding: var(--kx-space-5);
+  backdrop-filter: blur(8px);
+}

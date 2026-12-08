@@ -1,0 +1,147 @@
+/* variables.css */
+
+/* KxWork design tokens */
+
+/* ============================================================
+   DARK (default)
+   ============================================================ */
+:root {
+  /* Base backgrounds */
+  --kx-bg-950: #060B1F;
+  --kx-bg-900: #0A1130;
+  --kx-bg-800: #101A45;
+  --kx-bg-700: #1A2A63;
+
+  /* App background gradient */
+  --kx-bg-gradient: linear-gradient(135deg, #060b1f 0%, #0d1740 55%, #16255a 100%);
+
+  /* Surfaces (translucent white / blue-tinted) */
+  --kx-surface-1: rgba(255, 255, 255, 0.04);
+  --kx-surface-2: rgba(255, 255, 255, 0.06);
+  --kx-surface-3: rgba(255, 255, 255, 0.09);
+  --kx-surface-hover: rgba(255, 255, 255, 0.08);
+
+  /* Borders */
+  --kx-border-soft: rgba(120, 140, 220, 0.16);
+  --kx-border-strong: rgba(140, 160, 240, 0.28);
+
+  /* Text */
+  --kx-text: #F4F3F2;
+  --kx-text-muted: #9AA6CC;
+  --kx-text-dim: #6B7799;
+
+  /* Accent — orange (primary actions) */
+  --kx-accent: #D95B2D;
+  --kx-accent-hover: #E86A3A;
+
+  /* Supporting — electric blue / indigo */
+  --kx-blue: #3D5DF3;
+  --kx-indigo: #2E3BC5;
+
+  /* Status */
+  --kx-success: #3ECF8E;
+  --kx-warning: #F2B84B;
+  --kx-danger: #EF5B5B;
+  --kx-info: #5B8CFF;
+
+  /* Radii */
+  --kx-radius-sm: 6px;
+  --kx-radius-md: 10px;
+  --kx-radius-lg: 14px;
+  --kx-radius-xl: 20px;
+  --kx-radius-pill: 999px;
+
+  /* Spacing scale */
+  --kx-space-1: 4px;
+  --kx-space-2: 8px;
+  --kx-space-3: 12px;
+  --kx-space-4: 16px;
+  --kx-space-5: 20px;
+  --kx-space-6: 24px;
+  --kx-space-7: 32px;
+  --kx-space-8: 40px;
+  --kx-space-9: 56px;
+
+  /* Typography */
+  --kx-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --kx-font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  --kx-fs-xs: 12px;
+  --kx-fs-sm: 13px;
+  --kx-fs-base: 14px;
+  --kx-fs-md: 15px;
+  --kx-fs-lg: 18px;
+  --kx-fs-xl: 22px;
+  --kx-fs-2xl: 28px;
+  --kx-fs-3xl: 34px;
+
+  /* Shadows */
+  --kx-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --kx-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.28);
+  --kx-shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.35);
+
+  /* Motion */
+  --kx-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --kx-dur-fast: 140ms;
+  --kx-dur-base: 220ms;
+  --kx-dur-slow: 360ms;
+
+  /* Layout metrics */
+  --kx-sidebar-width: 248px;
+  --kx-topbar-height: 64px;
+  --kx-content-max: 1440px;
+
+  /* Native controls follow the theme */
+  color-scheme: dark;
+}
+
+/* ============================================================
+   LIGHT (misty slate-blue)
+   ============================================================ */
+:root[data-theme="light"] {
+  /* Base backgrounds */
+  --kx-bg-950: #C7CEE0;
+  --kx-bg-900: #D5DBEA;
+  --kx-bg-800: #E3E7F2;
+  --kx-bg-700: #CCD3E5;
+
+  /* Gradient — light theme does not use the dark radial;
+     global.css uses flat --kx-bg-900 when light */
+  --kx-bg-gradient: linear-gradient(135deg, #DCE1EE 0%, #D5DBEA 55%, #C7CEE0 100%);
+
+  /* Surfaces */
+  --kx-surface-1: #E3E7F2;
+  --kx-surface-2: #DADFEC;
+  --kx-surface-3: #CFD6E8;
+  --kx-surface-hover: #C8D0E5;
+
+  /* Borders */
+  --kx-border-soft: #BEC6DC;
+  --kx-border-strong: #9FAAC8;
+
+  /* Text */
+  --kx-text: #0A1130;
+  --kx-text-muted: #3D486E;
+  --kx-text-dim: #565F82;
+
+  /* Accent */
+  --kx-accent: #B94A1F;
+  --kx-accent-hover: #A33F18;
+
+  /* Supporting */
+  --kx-blue: #2744C9;
+  --kx-indigo: #2531A8;
+
+  /* Status (darkened for contrast on slate) */
+  --kx-success: #0F6B47;
+  --kx-warning: #7A5200;
+  --kx-danger: #AD2E2E;
+  --kx-info: #2451C4;
+
+  /* Shadows */
+  --kx-shadow-sm: 0 1px 2px rgba(10, 17, 48, 0.10);
+  --kx-shadow-md: 0 6px 18px rgba(10, 17, 48, 0.12);
+  --kx-shadow-lg: 0 18px 48px rgba(10, 17, 48, 0.18);
+
+  color-scheme: light;
+}
